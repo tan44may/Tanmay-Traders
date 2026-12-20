@@ -4,7 +4,7 @@ const investmentSchema = new mongoose.Schema({
   investmentType: {
     type: String,
     required: true,
-    enum: ['RD', 'FD']
+    enum: ['RD', 'FD', 'STOCKS_SIP']
   },
   accountNumber: {
     type: String,
@@ -14,13 +14,22 @@ const investmentSchema = new mongoose.Schema({
     type: Number,
     required: true
   },
+  currentAmount: {
+    type: Number,
+    default: 0
+  },
+  status: {
+    type: String,
+    enum: ['Active', 'Paused', 'Closed'],
+    default: 'Active'
+  },
   maturityAmount: {
     type: Number,
-    required: true
+    required: false
   },
   maturityDate: {
     type: Date,
-    required: true
+    required: false
   },
   alertSent: {
     type: Boolean,
